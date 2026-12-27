@@ -1,17 +1,53 @@
 # The Salt Circle
 
-A playable, one-battle prologue for Fire Emblem: The Sacred Stones (US).
+## Included saves
+
+The [saves folder](saves/) contains mGBA battery save snapshots for Valni, Dragonstone and the original edition. With mGBA closed, back up your existing save, then copy the matching .sav into your save directory. Its filename must match the game filename except for the extension. Open the game and choose Continue if a saved game is available. The older Dragonstone snapshot is for its original build.
+
+## Tower of Valni
+
+Open The Salt Circle - Valni.gba in mGBA and select **New Game > Normal**. Use a fresh save. After the original title screen, the prologue opens with **A Beast Awakens**. Press A to advance dialogue or Start to skip scenes.
+
+Misty, Aurora and Amber meet two random allies in the forest on each new game. One is a level 12 veteran with stronger stats and the other starts at level 6. Both come from the tower pool and cannot join again. The draw uses input timing, so identical replay inputs can produce the same team.
+
+Defeat the three undead. Gabriel sends Bishop Elin to heal the party before Floor 1. Use **Preparations > Pick Units** to deploy up to eight allies. Defeat all enemies on each floor, including its named boss.
+
+Everyone joins with a Class Stone. Select **Item > Class Stone > Use** on an eligible unpromoted character at level 10 or higher. This uses the Master Seal rules. Special classes like Misty's Manakete and already promoted allies can trade their stones.
+
+Each new game starts with 1,000 gold and five random items in Supply. At preparations, choose **Items > a character > Supply**. The convoy starts with a healing item, a physical weapon, a tome, a staff or Dragonstone, and a stat booster. This is a one-time grant.
+
+Combat and staff actions earn 20% more XP, rounded to the nearest point and capped at 100 per award.
+
+Each victory adds one random ally from a pool of 16 original characters and 16 Sacred Heroes, without repeats. Every living ally gets an item, including the newcomer and anyone on the bench. Full packs send rewards to the convoy. If both are full, you get 500 gold instead.
+
+Defeat Barca on Floor 8 to rescue Kiran. Save to climb again with your party. Once all 32 recruits have joined, only item rewards continue.
+
+Build with the same two inputs described below. The checked-in tower-rewards.hex contains the assembled Thumb code from tower-rewards.s.
+
+```sh
+node build-heroes.cjs "clean.gba" "Sacred Heroes.gba" "The Salt Circle - Valni.gba" --tower
+```
+
+## Original single battle
 
 Aurora and Amber summon Barca, an ancient minotaur, through a volunteer named Damion. When the circle fails, Misty flees into the woods. Seth and his squire Cade must protect her from three Revenants.
 
-## Kiran and Reserves edition
+## Alternate three-chapter campaign
 
-Kiran replaces Damion in this edition. The five original allies fight the prologue while 39 recruits wait in reserve. Start a new game on Normal, then use **Preparations > Pick Units** in Chapter 1 to choose up to six units. Chapters 2 and 3 also have preparation screens.
+Kiran replaces Damion. Misty has Myrrh's portrait, Manakete class, base stats, growths and Dragonstone. Elin, Wren and Gabriel join in sequence. Start a **new game on Normal** with a separate save file. Use **Preparations > Pick Units** before each chapter.
+
+| Chapter | Slots | Objective |
+| --- | ---: | --- |
+| The Last Ferry | 6 | Visit the east house. The northwest house opens a third crossing and provides medicine here and in the abbey. |
+| A Bell Without a Rope | 6 | Guard the upper central throne through six enemy phases. Visit a side throne to redirect one wave south a turn later. West closes after turn 2, east after turn 3. |
+| The Tenth Heartbeat | 8 | Visit both guarded outer thrones, then the central throne. The left red lane deals 5 nonlethal damage after the first turn, then the right, alternating until their seals break. |
+
+Use **Visit** after moving onto a target. The custom story ends at the Chapter 3 save. Later events use the original script and have not been adapted to the changed roster. The chapter design document describes the original plan. This edition uses a single Visit action for the beam, fixed red lanes, and dialogue for Barca's shadow.
 
 Use Node.js 22.16 or newer. Apply the [Sacred Heroes UPS patch](https://github.com/AisuruSenka/FE8_Sacred_Heroes) to a separate copy of the clean US game. Keep the clean original for the first argument. The builder verifies both inputs and requires a fresh output filename.
 
 ```sh
-node build-heroes.cjs "clean.gba" "Sacred Heroes.gba" "Kiran and Reserves.gba"
+node build-heroes.cjs "clean.gba" "Sacred Heroes.gba" "Chapters.gba"
 ```
 
 The expected Sacred Heroes ROM SHA-1 is `6697fc6130a1844b25ba79689cef8488a1375bb3`. See the [Sacred Heroes credits](https://github.com/AisuruSenka/FE8_Sacred_Heroes/blob/HEAD/CREDITS.txt) for the imported characters and artwork. Some classes and map sprites are adapted to the original engine. The Sacred Heroes skill system is omitted.
