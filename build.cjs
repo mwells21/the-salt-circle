@@ -31,7 +31,7 @@ function actor(id,name,face,desc,cl,rank){
  let a=chr(id); text(r(a),name);text(r(a+2),desc.replaceAll('|','\x01'));b[a+6]=face
  if(cl){b[a+5]=cl;b.fill(0,a+20,a+28);b[a+20+rank]=71}
 }
-actor(1,'Misty',25,'A young witch who fled|the summoning circle.',0x26,5)
+actor(1,'Ashley',25,'A young witch who fled|the summoning circle.',0x26,5)
 actor(12,'Aurora',16,'A witch who knows the|true name of Barca.',0x2e,7)
 actor(21,'Amber',28,'A witch who drew the|circle around Damion.',0x26,5)
 actor(4,'Cade',6,'Seth\'s squire from the|Duchy of Azeroth.')
@@ -53,28 +53,28 @@ scene(0x903,16,28,[
 ])
 scene(0x904,25,41,[
 '<Damion? You said the spell|would only take a moment.',
-'>It will, Misty. Count to ten.|Like we practiced.',
+'>It will, Ashley. Count to ten.|Like we practiced.',
 '<One... two...|Why are you crying?',
-'>I can hear him breathing.|Misty, break the circle!'
+'>I can hear him breathing.|Ashley, break the circle!'
 ])
 scene(0x905,16,41,[
 '<Damion! Take my hand!',
 '>Damion is still in here.|He can hear you.',
 '<Barca... We bound you!|No beast can cross that line!',
 '>I once split a mountain|with a single horn.',
-'<Amber, get Misty out!',
+'<Amber, get Ashley out!',
 '>Such a little ring of salt.'
 ])
 scene(0x906,25,28,[
 '<His shadow has horns!|Amber, what did we do?',
-'>The minotaur took Damion.|Run, Misty! Into the woods!',
+'>The minotaur took Damion.|Run, Ashley! Into the woods!',
 '<I... I cannot leave him!',
 '>The dead are climbing out|of their graves. Run!'
 ])
 scene(0x90d,25,4,[
 '<Help! Please, help me!',
 '>What is your name, child?',
-'<Misty. I came from the old|chapel, across the ridge.',
+'<Ashley. I came from the old|chapel, across the ridge.',
 '>Easy. I am Seth, a knight|of the Duchy of Azeroth.',
 '<Three of them followed me.|They were dead. I saw...',
 '>Cade! Get your lance.|Guard the trail behind us!'
@@ -84,10 +84,10 @@ scene(0x90e,6,4,[
 
 '>Then we have help. Hold|the trail with me, squire.',
 '<And the girl?',
-'>Misty stays behind me.|Put all three to rest!'
+'>Ashley stays behind me.|Put all three to rest!'
 ])
 scene(0x918,25,4,[
-'>All three are down.|Can you stand, Misty?',
+'>All three are down.|Can you stand, Ashley?',
 '<I ran. Damion called for me|and I just kept running.',
 '>You brought us to them.|That took courage.',
 '<Seth... I can still hear him.|He is counting down.',
@@ -111,7 +111,7 @@ b.writeUInt32LE(0,0x9e858c);b.fill(0,0x9e85fc,0x9e863c)
 b[0x9e85d0]=6;b.copy(b,0x9e85d4,0x9e85e0,0x9e85f0)
 b[0x9ef16c]=35;b[0x8b091c]=1;b.writeUInt16LE(0x1a6,0x8b0918);b.writeUInt16LE(0x19e,0x8b091a)
 text(0x160,'The Salt Circle')
-text(0x8db,'In the Duchy of Azeroth, two witches\x01prepare a circle of salt.\x03\x01Aurora knows the words. Amber has\x01drawn the seal.\x03\x01Damion has agreed to lend an ancient\x01power his voice for ten heartbeats.\x03\x01Only Misty, the youngest witch, hears\x01a second heartbeat in the room.\x03')
+text(0x8db,'In the Duchy of Azeroth, two witches\x01prepare a circle of salt.\x03\x01Aurora knows the words. Amber has\x01drawn the seal.\x03\x01Damion has agreed to lend an ancient\x01power his voice for ten heartbeats.\x03\x01Only Ashley, the youngest witch,\x01hears a second heartbeat in the room.\x03')
 const glade=[
 '123F.123F..F123',
 '456.F456.F..456',

@@ -15,3 +15,14 @@
 !saves/The Salt Circle.sav
 !saves/The Salt Circle - Dragonstone.sav
 !saves/The Salt Circle - Valni.sav
+
+!companion/
+!companion/main.m
+!companion/Info.plist
+!companion/*.png
+!companion/build.sh
+
+!tower-extra.c
+!tower-extra.json
+!compile-extra.py
+!companion/houses.json

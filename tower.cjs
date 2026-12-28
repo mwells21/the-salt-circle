@@ -95,7 +95,7 @@ const candidates=pool.map(([name,face,cl,role,rank,female],i)=>{
   forest[j].push(cat(friend,intro))
   scene(intro,M,face,j?
    ['>I am '+name+'.|I will guard the trail.', '<There! Through the trees!', '>Venn leads them.|Put all three to rest!']:
-   ['<Help! My name is Misty.|The dead followed me!', '>I am '+name+'.|Stay close, Misty.', '<I can fight too!'])
+   ['<Help! My name is Ashley.|The dead followed me!', '>I am '+name+'.|Stay close, Ashley.', '<I can fight too!'])
  }
  const msg=0x960+i
  scene(msg,M,face,['<The door opened! Who are you?', '>I am '+name+'.|I will climb with you.', '<A gift for each of us!|Check our packs and convoy.'])
@@ -106,7 +106,12 @@ const draws=alloc(cat(candidates,Buffer.alloc(24)))
 const rewards=alloc(Buffer.from(fs.readFileSync(__dirname+'/tower-rewards.hex','utf8').trim(),'hex'))
 // Replace the fixed pair with two runtime draws before the first turn.
 const old=p(0x9e8684),foes=p(old+16)
-const trio=list(unit(12,46,10,5,[69,108,stone]),unit(21,38,10,6,[56,108,stone]),unit(1,60,3,5,[170,108,stone]))
+function sister(...args){
+ const entry=unit(...args)
+ entry[3]=3<<3 // FE8 UnitDefinition level, preserving blue allegiance
+ return entry
+}
+const trio=list(sister(12,46,10,5,[69,108,stone]),sister(21,38,10,6,[56,108,stone]),sister(1,60,3,5,[170,108,stone]))
 ptr(0x9e8664,trio);ptr(0x9e8668,trio)
 const encounters=forest.map((entries,j)=>[
  set(2,35),0xa40,addr(0x9ee2e8),
@@ -114,7 +119,7 @@ const encounters=forest.map((entries,j)=>[
  op(0x1b20,-1),0x1d20,0xa40,addr(0x9ee2c4)])
 ptr(0x9e8684,script(load(trio),[0x903,0x904,0x905,0x906].map(id=>talk(id,17)),encounters,set(3,0),load(foes)))
 // Keep the prologue battle. Its last conversation points to Valni.
-scene(0x918,M,S,['>All three are down.|Are you hurt, Misty?',
+scene(0x918,M,S,['>All three are down.|Are you hurt, Ashley?',
  '<Kiran is still counting.|Nine... eight...',
  '>Look up. Eight windows lit|in the Tower of Valni.',
  '<One for every heartbeat.|He is calling us there.',
@@ -131,6 +136,51 @@ scene(0x932,M,K,['<Eight floors. One beat left.|Kiran, can you hear me?',
 scene(0x933,M,S,['<The last window went dark.|We brought them home.',
  '>The tower is clear. Save now.|Climb again if you wish.'])
 scene(0x934,M,S,['<All the prisoners are free.', '>The tower still leaves gifts|in our packs and convoy.'])
+// Enemy-only identities allow a promoted hunter and the allied version
+// to coexist. Class, primary weapon and ranged backup (if applicable).
+const hunters=[
+ ['Gabriel',7,20,28],['Maeve',73,20,28],['Gunnthra',42,56,0],
+ ['Helbindi',64,31,40],['Heidr',44,63,0],['Lif',21,1,0],
+ ['Anna',17,1,40],['Veronica',48,69,0]
+]
+hunters.forEach(([name,cl,main,spare],i)=>{
+ const index=pool.findIndex(row=>row[0]===name)
+ assert(index>=0 && (b.readUInt32LE(0x807110+84*cl+40)&256))
+ const src=chr(ids[index]),dst=chr(128+i)
+ b.copy(b,dst,src,src+52)
+ b[dst+4]=128+i;b[dst+5]=cl
+ b.set([3,1,2,1,1,1,3],dst+12)
+ b.fill(0,dst+20,dst+28)
+ for(const weapon of [main,spare])if(weapon)b[dst+20+b[0x809b10+36*weapon+7]]=121
+ b[dst+50]=main;b[dst+51]=spare
+})
+const code=require('./tower-extra.json')
+const hunt=alloc(Buffer.from(code.HUNT,'hex'))
+// Rare drops without shop prices need a price per use (or per accessory).
+for(const [id,price] of [[132,50],[48,35],[62,400],[74,400],[135,400],
+ [170,60],[129,50],[130,50],[131,50],[113,4500],[124,6000],[137,8000]]){
+ const at=0x809b10+36*id+26
+ if(!r(at))b.writeUInt16LE(price,at)
+}
+const goods=alloc([
+ 4,11,13,14,15,16,17,18, 23,25,26,27,28,29,30,141,
+ 33,35,36,37,40,41,42,43, 46,47,49,50,52,132,51,48,
+ 57,58,59,60,62,65,66,67, 70,71,72,73,74,64,135,170,
+ 76,77,78,79,80,84,85,87, 129,130,131,161,90,7,150,19,
+ 109,110,105,106,113,124,136,137, 91,92,93,94,95,96,97,98])
+function hook(at,kind,expected){
+ assert.equal(b.subarray(at,at+8).toString('hex'),expected)
+ const bytes=Buffer.from(code[kind],'hex'),where=bytes.indexOf(word(0x09abcdef))
+ assert(where>=0);addr(goods).copy(bytes,where)
+ b.set([0,0x4b,0x18,0x47],at);ptr(at+4,alloc(bytes)+1)
+}
+hook(0x99e48,'PREP','10b5041c2b300078')
+hook(0x24014,'FIELD','00b5064801681020')
+// Keep Phantom and post-action restrictions. No shop tile required.
+assert.equal(r(0x23ff8),0x2010)
+b.set([1,0x20,2,0xbc,8,0x47],0x23ff8)
+text(0x6cf,'Buy rare goods. Stock|changes each turn.'.replace('|','\x01'))
+
 const names=['Rusk','Halvor','Sable','Fang','Torin','Graves','Vesper','Barca']
 const stage=n=>n<5?n:n+1
 for(let floor=1;floor<=8;floor++){
@@ -155,7 +205,7 @@ for(let floor=1;floor<=8;floor++){
     load(list(bishop)),talk(0x931,10),op(0x820,1)]:[]
  const prep=native.indexOf(addr(0x591fd8))-4
  assert(prep>0)
- ptr(g+72,script(native.subarray(0,prep),entrance,native.subarray(prep),op(0x1720,16),0x70228))
+ ptr(g+72,script(native.subarray(0,prep),entrance,native.subarray(prep),0xd40,addr(hunt+1),op(0x1720,16),0x70228))
  // Set up the background, then allow the routine to choose the speaker.
  const ending=script(op(0x540,2),10,0xa40,addr(0x9ee2e8),
    set(3,0),set(1,addr(draws)),set(2,0x934),0xd40,addr(rewards+1),

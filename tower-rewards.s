@@ -64,19 +64,27 @@ chosen:
  movs r0,#250
  lsls r0,r0,#2
  invoke 0x08024e05
- movs r5,#0
+ movs r5,#10
+ b stock
+gifts:
+ @ Reserve the five rare rewards before personal overflow fills Supply.
+ movs r5,#5
 stock:
- movs r0,#4
+ movs r0,#32
  invoke 0x08000c81
- adds r0,r5
- adr r1,starter
+ adr r1,rare
  ldrb r0,[r1,r0]
  invoke 0x08016541
  invoke 0x08031595
- adds r5,#4
- cmp r5,#20
- blo stock
- b done
+ cmp r0,#0
+ bge stored
+ movs r0,#250
+ lsls r0,r0,#1
+ invoke 0x08024e21
+stored:
+ subs r5,#1
+ bne stock
+ b party
 veteran:
  @ Veteran bases: boost max/current HP, power, skill, speed, def, res, luck.
  adr r1,bonus
@@ -90,7 +98,7 @@ boost:
  subs r2,#1
  bpl boost
  b done
-gifts:
+party:
  ldr r4,=0x0202be4c
  movs r5,#62
 each:
@@ -103,6 +111,14 @@ each:
  bne next
  movs r0,#16
  invoke 0x08000c81
+ ldr r1,[r7,#12]
+ cmp r1,#2
+ bne floorGift
+ @ Opening party gets a usable booster, accessory or Dragonstone.
+ adr r1,rare
+ ldrb r0,[r1,r0]
+ b grant
+floorGift:
  cmp r0,#10
  blo supplies
  ldr r1,[r4,#4]
@@ -160,9 +176,11 @@ done:
 add sp,#4
 pop {r4-r7,pc}
 .align 2
-starter:
- @ Healing, physical weapon, magic, staff or dragonstone, stat booster.
- .byte 108,109,108,109,1,20,31,45,56,57,63,69,75,76,170,170,91,92,94,96
+rare:
+ @ Stat boosters, protective gear, Metis Tome, Dragonstone and White Gem.
+ .byte 91,92,93,94,95,96,97,98,99,113,124,137,170,116,91,92
+ @ Brave weapons, Spear, Tomahawk, spellbooks and advanced staves.
+ .byte 11,25,35,50,29,41,59,60,66,67,70,71,79,84,85,87
 bonus:
  .byte 5,5,3,3,3,2,2,2
 loot:

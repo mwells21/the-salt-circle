@@ -33,7 +33,7 @@ function actor(id,name,face,desc,cl,rank){
  let a=chr(id); text(r(a),name);text(r(a+2),desc.replaceAll('|','\x01'));b[a+6]=face
  if(cl){b[a+5]=cl;b.fill(0,a+20,a+28);b[a+20+rank]=71}
 }
-actor(1,'Misty',38,'A dragon witch who fled|the summoning circle.',0x3c,5)
+actor(1,'Ashley',38,'A dragon witch who fled|the summoning circle.',0x3c,5)
 // Preserve Myrrh's bases and growths before importing the reserve roster.
 b.copy(b,chr(1)+12,chr(30)+12,chr(30)+35)
 b[chr(1)+41]|=0x20
@@ -62,26 +62,26 @@ scene(0x904,38,233,[
 '<You, Kiran. I know that|knock anywhere.',
 '>Good. Count to ten.|Like we practiced.',
 '<One... two...|Why are you crying?',
-'>I can hear him breathing.|Misty, break the circle!'
+'>I can hear him breathing.|Ashley, break the circle!'
 ])
 scene(0x905,16,233,[
 '<Kiran! Take my hand!',
 '>Kiran is still in here.|He can hear you.',
 '<Barca... We bound you!|No beast can cross that line!',
 '>I once split a mountain|with a single horn.',
-'<Amber, get Misty out!',
+'<Amber, get Ashley out!',
 '>Such a little ring of salt.'
 ])
 scene(0x906,38,28,[
 '<His shadow has horns!|Amber, what did we do?',
-'>The minotaur took Kiran.|Run, Misty! Into the woods!',
+'>The minotaur took Kiran.|Run, Ashley! Into the woods!',
 '<I can turn into a dragon!|Let me fight him!',
 '>And burn Kiran with him?|Take your stone and run!'
 ])
 scene(0x90d,38,4,[
 '<Help! Please, help me!',
 '>What is your name, child?',
-'<Misty. I came from the old|chapel, across the ridge.',
+'<Ashley. I came from the old|chapel, across the ridge.',
 '>Easy. I am Seth, a knight|of the Duchy of Azeroth.',
 '<Three of the dead followed|me here. I can fight!',
 '>Use your Dragonstone.|Stay within reach.',
@@ -96,7 +96,7 @@ scene(0x90e,6,4,[
 '>Venn leads them. Watch his|claws! Put all three to rest!'
 ])
 scene(0x918,38,4,[
-'>All three are down.|Can you stand, Misty?',
+'>All three are down.|Can you stand, Ashley?',
 '<I ran. Kiran called for me|and I just kept running.',
 '>You brought us to them.|That took courage.',
 '<Seth... I can still hear him.|He is counting down.',
@@ -120,7 +120,7 @@ b.writeUInt32LE(0,0x9e858c);b.fill(0,0x9e85fc,0x9e863c)
 b[0x9e85d0]=6;b.copy(b,0x9e85d4,0x9e85e0,0x9e85f0)
 b[0x9ef16c]=35;b[0x8b091c]=1;b.writeUInt16LE(0x1a6,0x8b0918);b.writeUInt16LE(0x19e,0x8b091a)
 text(0x160,'A Beast Awakens')
-text(0x8db,'In the Duchy of Azeroth, two witches\x01prepare a circle of salt.\x03\x01Aurora knows the words. Amber has\x01drawn the seal.\x03\x01Kiran has agreed to lend an ancient\x01power his voice for ten heartbeats.\x03\x01Only Misty, the youngest witch, hears\x01a second heartbeat in the room.\x03')
+text(0x8db,'In the Duchy of Azeroth, two witches\x01prepare a circle of salt.\x03\x01Aurora knows the words. Amber has\x01drawn the seal.\x03\x01Kiran has agreed to lend an ancient\x01power his voice for ten heartbeats.\x03\x01Only Ashley, the youngest witch,\x01hears a second heartbeat in the room.\x03')
 const glade=[
 '123F.123F..F123',
 '456.F456.F..456',
